@@ -88,6 +88,8 @@ showCart();
 // Without scripts the plain frame written in the HTML shows instead.
 const yarn = document.querySelector('.yarn');
 const hook = document.querySelector('.hook');
+// WebGL is needed for the 3D yarn (yarn3d.js); without it the SVG drawing is used as is.
+const webgl = () => { try { return !!document.createElement('canvas').getContext('webgl2'); } catch { return false; } };
 if (yarn && hook) {
   const NS = 'http://www.w3.org/2000/svg';
   const stitches = yarn.querySelector('path');
@@ -104,7 +106,7 @@ if (yarn && hook) {
   ball.setAttribute('class', 'yarn__ball');
   yarn.append(ball);
 
-  let length = 0, end = null, mid = null, shown = 0;
+  let length = 0, end = null, mid = null, shown = 0, hero3d = null;
 
   // A wavy edge from a to b: bumps about 70px long that alternate sides.
   const wave = (ax, ay, bx, by, amp) => {
@@ -141,6 +143,7 @@ if (yarn && hook) {
     reveal.style.strokeDasharray = length;
     hook.style.left = end.x + 'px';
     hook.style.top = end.y + 'px';
+    hero3d?.build(w, h, { x: R, y: B, r: br });
   };
 
   // Show the line up to a fraction of its length, with the hook at the tip, handle pointing away from the words.
@@ -150,6 +153,7 @@ if (yarn && hook) {
     hook.style.setProperty('--hx', p.x - end.x + 'px');
     hook.style.setProperty('--hy', p.y - end.y + 'px');
     hook.style.setProperty('--hr', Math.atan2(p.x - mid.x, mid.y - p.y) * 180 / Math.PI + 'deg');
+    hero3d?.draw(fraction);
   };
 
   const show = (fraction) => { shown = fraction; draw(fraction); };
@@ -158,6 +162,17 @@ if (yarn && hook) {
   // The headline's size changes whenever its box does: when the web font arrives on a first visit,
   // or when the window is resized. Rebuild the frame to fit at once, mid-drawing or after.
   new ResizeObserver(() => { build(); draw(shown); }).observe(yarn);
+
+  // Swap the flat drawing for the 3D yarn as soon as three.js is in; it picks up wherever the drawing has got to.
+  if (webgl()) {
+    import('./yarn3d.js').then(({ heroYarn }) => {
+      const words = yarn.parentElement;
+      hero3d = heroYarn(words, stitches);
+      build();
+      draw(shown);
+      words.classList.add('is-3d');
+    }).catch(() => { hero3d = null; });
+  }
 
   // When the frame is done, a stitched underline runs along the sentence beneath it.
   const underline = () => document.querySelector('.lead__stitch')?.classList.add('is-drawn');
@@ -175,6 +190,91 @@ if (yarn && hook) {
       };
       requestAnimationFrame(step);
     });
+  }
+}
+
+// Hero photo: crossfade to the next creation every 4.5 seconds, holding while the pointer is on it.
+// The box takes on each creation's colour as it fades in. It only fades, nothing moves, so it runs with reduced motion too.
+const slides = document.querySelector('.slides');
+if (slides && slides.children.length > 1) {
+  const photos = [...slides.children];
+  const show = (img) => {
+    img.classList.add('is-shown');
+    const id = img.getAttribute('src').replace(/^images\/|\.webp$/g, '');
+    slides.style.setProperty('--tint', `var(--tint-${id})`);
+  };
+  let at = 0;
+  slides.classList.add('is-cycling');
+  show(photos[0]);
+  requestAnimationFrame(() => requestAnimationFrame(() => slides.classList.add('is-live')));
+  setInterval(() => {
+    if (slides.matches(':hover') || document.hidden) return;
+    photos[at].classList.remove('is-shown');
+    at = (at + 1) % photos.length;
+    show(photos[at]);
+  }, 4500);
+}
+
+// Creations collage: the tiles fly in from scattered spots and settle, once, when the section is reached.
+// Without scripts, or with reduced motion, they simply sit in place.
+const gallery = document.querySelector('.gallery');
+const calmMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const revealOnce = (el, cls) => {
+  el.classList.add(cls);
+  new IntersectionObserver(([entry], io) => {
+    if (!entry.isIntersecting) return;
+    el.classList.add('is-in');
+    io.disconnect();
+  }, { threshold: 0.2 }).observe(el);
+};
+if (gallery) {
+  [...gallery.children].forEach((li, i) => {
+    const s = (n) => ((i * 7919 + n * 104729) % 97) / 97 - 0.5; // steady pseudo-random per tile, so it looks the same each visit
+    li.style.setProperty('--tilt', (s(1) * 6).toFixed(1) + 'deg');
+    li.style.setProperty('--spin', (s(2) * 50).toFixed(1) + 'deg');
+    li.style.setProperty('--dx', Math.round(s(3) * 240) + 'px');
+    li.style.setProperty('--dy', Math.round(80 + s(4) * 160) + 'px');
+    li.style.setProperty('--i', i);
+  });
+  if (!calmMotion) revealOnce(gallery, 'gallery-ready');
+}
+
+// Footer: a few chain stitches worked off the yarn ball, once, when the footer comes into view.
+// In 3D when WebGL works (three.js loads only as the footer gets close); otherwise the SVG version.
+const footYarn = document.querySelector('.foot__yarn');
+if (footYarn) {
+  const flat = () => {
+    if (calmMotion) return;
+    footYarn.querySelectorAll('.chain').forEach((c, i) => c.style.setProperty('--i', i));
+    revealOnce(footYarn, 'yarn-ready');
+  };
+  if (!webgl()) flat();
+  else {
+    new IntersectionObserver(([entry], io) => {
+      if (!entry.isIntersecting) return;
+      io.disconnect();
+      import('./yarn3d.js').then(({ footChain }) => {
+        const box = document.createElement('div');
+        box.className = 'foot__yarn foot__yarn--3d';
+        box.setAttribute('aria-hidden', 'true');
+        footYarn.before(box);
+        const chain = footChain(box);
+        footYarn.setAttribute('hidden', ''); // SVG elements have no .hidden property
+        if (calmMotion) { chain.draw(1); return; }
+        chain.draw(0);
+        new IntersectionObserver(([seen], io2) => {
+          if (!seen.isIntersecting) return;
+          io2.disconnect();
+          const begin = performance.now() + 200;
+          const step = (now) => {
+            const t = Math.min(Math.max((now - begin) / 2400, 0), 1);
+            chain.draw(1 - (1 - t) * (1 - t));
+            if (t < 1) requestAnimationFrame(step);
+          };
+          requestAnimationFrame(step);
+        }, { threshold: 0.6 }).observe(box);
+      }).catch(flat);
+    }, { rootMargin: '400px' }).observe(footYarn);
   }
 }
 

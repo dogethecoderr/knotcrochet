@@ -6,7 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Shop | Knot Crochet Co.</title>
-<meta name="description" content="Handmade crochet from Knot Crochet Co.: handbags, plushies, scrunchies and keychains.">
+<meta name="description" content="Handmade crochet from Knot Crochet Co.: plushies, keychains and more, each made by hand.">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -37,55 +37,146 @@
     <div class="container">
       <h1 class="visually-hidden" id="shop-head">Shop</h1>
       <div class="items">
-        <article class="item" id="handbag">
-          <figure class="diecut diecut--photo" data-slot="handbag" data-alt="Checkered handbag">
+        <article class="item" id="baby-dragon">
+          <figure class="diecut diecut--photo" data-slot="baby-dragon" data-alt="Baby Dragon">
+            <img fetchpriority="high" src="images/baby-dragon.webp" alt="A yellow and a blue crochet baby dragon with little wings">
           </figure>
           <div class="item__head">
-            <h2>Checkered handbag</h2>
+            <h2>Baby Dragon</h2>
+            <p class="item__price">$30</p>
+          </div>
+          <button class="btn btn--primary" type="button" data-add="baby-dragon" aria-describedby="baby-dragon-status">Add to cart</button>
+          <p class="item__status" id="baby-dragon-status" role="status"></p>
+        </article>
+        <article class="item" id="octos">
+          <figure class="diecut diecut--photo" data-slot="octos" data-alt="Octos">
+            <img fetchpriority="high" src="images/octos.webp" alt="Five crochet octopuses in blue and purple, in different sizes">
+          </figure>
+          <div class="item__head">
+            <h2>Octos</h2>
+            <p class="item__price item__price--note">Price varies by size</p>
+          </div>
+        </article>
+        <article class="item" id="capybara">
+          <figure class="diecut diecut--photo" data-slot="capybara" data-alt="Capybara">
+            <img src="images/capybara.webp" alt="A brown crochet capybara with dark ears and nose" loading="lazy">
+          </figure>
+          <div class="item__head">
+            <h2>Capybara</h2>
+            <p class="item__price">$5</p>
+          </div>
+          <button class="btn btn--primary" type="button" data-add="capybara" aria-describedby="capybara-status">Add to cart</button>
+          <p class="item__status" id="capybara-status" role="status"></p>
+        </article>
+        <article class="item" id="chick-keychain">
+          <figure class="diecut diecut--photo" data-slot="chick-keychain" data-alt="Chick Keychain">
+            <img src="images/chick-keychain.webp" alt="A small yellow crochet chick keychain with a gold clasp" loading="lazy">
+          </figure>
+          <div class="item__head">
+            <h2>Chick Keychain</h2>
+            <p class="item__price">$5</p>
+          </div>
+          <button class="btn btn--primary" type="button" data-add="chick-keychain" aria-describedby="chick-keychain-status">Add to cart</button>
+          <p class="item__status" id="chick-keychain-status" role="status"></p>
+        </article>
+        <article class="item" id="chickens">
+          <figure class="diecut diecut--photo" data-slot="chickens" data-alt="Chickens">
+            <img src="images/chickens.webp" alt="Two round cream crochet chickens with red combs" loading="lazy">
+          </figure>
+          <div class="item__head">
+            <h2>Chickens</h2>
+            <p class="item__price">$7</p>
+          </div>
+          <button class="btn btn--primary" type="button" data-add="chickens" aria-describedby="chickens-status">Add to cart</button>
+          <p class="item__status" id="chickens-status" role="status"></p>
+        </article>
+        <article class="item" id="jumbo-jellyfish">
+          <figure class="diecut diecut--photo" data-slot="jumbo-jellyfish" data-alt="Jumbo Jellyfish">
+            <img src="images/jumbo-jellyfish.webp" alt="A large mauve crochet jellyfish with curly tentacles" loading="lazy">
+          </figure>
+          <div class="item__head">
+            <h2>Jumbo Jellyfish</h2>
             <p class="item__price">$15</p>
           </div>
-          <button class="btn btn--primary" type="button" data-add="handbag" aria-describedby="handbag-status">Add to cart</button>
-          <p class="item__status" id="handbag-status" role="status"></p>
+          <button class="btn btn--primary" type="button" data-add="jumbo-jellyfish" aria-describedby="jumbo-jellyfish-status">Add to cart</button>
+          <p class="item__status" id="jumbo-jellyfish-status" role="status"></p>
         </article>
-        <article class="item" id="turtle">
-          <figure class="diecut diecut--photo" data-slot="turtle" data-alt="Turtle">
+        <article class="item" id="jumbo-pickle">
+          <figure class="diecut diecut--photo" data-slot="jumbo-pickle" data-alt="Jumbo Pickle">
+            <img src="images/jumbo-pickle.webp" alt="Two tall green crochet pickles with pink cheeks" loading="lazy">
           </figure>
           <div class="item__head">
-            <h2>Turtle</h2>
-            <p class="item__price">$8</p>
+            <h2>Jumbo Pickle</h2>
+            <p class="item__price">$10</p>
           </div>
-          <button class="btn btn--primary" type="button" data-add="turtle" aria-describedby="turtle-status">Add to cart</button>
-          <p class="item__status" id="turtle-status" role="status"></p>
+          <button class="btn btn--primary" type="button" data-add="jumbo-pickle" aria-describedby="jumbo-pickle-status">Add to cart</button>
+          <p class="item__status" id="jumbo-pickle-status" role="status"></p>
         </article>
-        <article class="item" id="scrunchie">
-          <figure class="diecut diecut--photo" data-slot="scrunchie" data-alt="Scrunchie">
+        <article class="item" id="jumbo-strawberries">
+          <figure class="diecut diecut--photo" data-slot="jumbo-strawberries" data-alt="Jumbo Strawberries">
+            <img src="images/jumbo-strawberries.webp" alt="A pink and a red crochet strawberry with green leaves" loading="lazy">
           </figure>
           <div class="item__head">
-            <h2>Scrunchie</h2>
+            <h2>Jumbo Strawberries</h2>
+            <p class="item__price">$10</p>
+          </div>
+          <button class="btn btn--primary" type="button" data-add="jumbo-strawberries" aria-describedby="jumbo-strawberries-status">Add to cart</button>
+          <p class="item__status" id="jumbo-strawberries-status" role="status"></p>
+        </article>
+        <article class="item" id="land-turtle">
+          <figure class="diecut diecut--photo" data-slot="land-turtle" data-alt="Land Turtle">
+            <img src="images/land-turtle.webp" alt="Two crochet turtles with blue and lilac shells" loading="lazy">
+          </figure>
+          <div class="item__head">
+            <h2>Land Turtle</h2>
+            <p class="item__price">$10</p>
+          </div>
+          <button class="btn btn--primary" type="button" data-add="land-turtle" aria-describedby="land-turtle-status">Add to cart</button>
+          <p class="item__status" id="land-turtle-status" role="status"></p>
+        </article>
+        <article class="item" id="loaf-cats">
+          <figure class="diecut diecut--photo" data-slot="loaf-cats" data-alt="Loaf Cats">
+            <img src="images/loaf-cats.webp" alt="A white and an orange crochet loaf cat" loading="lazy">
+          </figure>
+          <div class="item__head">
+            <h2>Loaf Cats</h2>
+            <p class="item__price">$7</p>
+          </div>
+          <button class="btn btn--primary" type="button" data-add="loaf-cats" aria-describedby="loaf-cats-status">Add to cart</button>
+          <p class="item__status" id="loaf-cats-status" role="status"></p>
+        </article>
+        <article class="item" id="mini-chickens">
+          <figure class="diecut diecut--photo" data-slot="mini-chickens" data-alt="Mini Chickens">
+            <img src="images/mini-chickens.webp" alt="Four small brown crochet chickens with red combs" loading="lazy">
+          </figure>
+          <div class="item__head">
+            <h2>Mini Chickens</h2>
             <p class="item__price">$5</p>
           </div>
-          <button class="btn btn--primary" type="button" data-add="scrunchie" aria-describedby="scrunchie-status">Add to cart</button>
-          <p class="item__status" id="scrunchie-status" role="status"></p>
+          <button class="btn btn--primary" type="button" data-add="mini-chickens" aria-describedby="mini-chickens-status">Add to cart</button>
+          <p class="item__status" id="mini-chickens-status" role="status"></p>
         </article>
-        <article class="item" id="cat">
-          <figure class="diecut diecut--photo" data-slot="cat" data-alt="Mini Loaf Cat">
+        <article class="item" id="pocket-frog">
+          <figure class="diecut diecut--photo" data-slot="pocket-frog" data-alt="Pocket Frog">
+            <img src="images/pocket-frog.webp" alt="Two small green crochet frogs" loading="lazy">
           </figure>
           <div class="item__head">
-            <h2>Mini Loaf Cat</h2>
-            <p class="item__price">$8</p>
-          </div>
-          <button class="btn btn--primary" type="button" data-add="cat" aria-describedby="cat-status">Add to cart</button>
-          <p class="item__status" id="cat-status" role="status"></p>
-        </article>
-        <article class="item" id="strawberry">
-          <figure class="diecut diecut--photo" data-slot="strawberry" data-alt="Red Strawberry Keychain">
-          </figure>
-          <div class="item__head">
-            <h2>Red Strawberry Keychain</h2>
+            <h2>Pocket Frog</h2>
             <p class="item__price">$5</p>
           </div>
-          <button class="btn btn--primary" type="button" data-add="strawberry" aria-describedby="strawberry-status">Add to cart</button>
-          <p class="item__status" id="strawberry-status" role="status"></p>
+          <button class="btn btn--primary" type="button" data-add="pocket-frog" aria-describedby="pocket-frog-status">Add to cart</button>
+          <p class="item__status" id="pocket-frog-status" role="status"></p>
+        </article>
+        <article class="item" id="sea-turtles">
+          <figure class="diecut diecut--photo" data-slot="sea-turtles" data-alt="Sea Turtles">
+            <img src="images/sea-turtles.webp" alt="Two crochet sea turtles with orange and purple shells" loading="lazy">
+          </figure>
+          <div class="item__head">
+            <h2>Sea Turtles</h2>
+            <p class="item__price">$15</p>
+          </div>
+          <button class="btn btn--primary" type="button" data-add="sea-turtles" aria-describedby="sea-turtles-status">Add to cart</button>
+          <p class="item__status" id="sea-turtles-status" role="status"></p>
         </article>
       </div>
     </div>
@@ -94,7 +185,10 @@
 
 <footer class="foot">
   <div class="container">
-    <p class="foot__statement">Knot the end guys… more creations are on the way.</p>
+    <div class="foot__top">
+      <p class="foot__statement">Knot the end guys… more creations are on the way.</p>
+      <svg class="foot__yarn" viewBox="0 0 240 90" width="240" height="90" aria-hidden="true" focusable="false"><path class="foot__strand" d="M190 54 Q176 64 162 56"/><ellipse class="chain" cx="150" cy="56" rx="9" ry="5.5"/><ellipse class="chain" cx="135" cy="56" rx="9" ry="5.5"/><ellipse class="chain" cx="120" cy="56" rx="9" ry="5.5"/><ellipse class="chain" cx="105" cy="56" rx="9" ry="5.5"/><ellipse class="chain" cx="90" cy="56" rx="9" ry="5.5"/><ellipse class="chain" cx="75" cy="56" rx="9" ry="5.5"/><ellipse class="chain" cx="60" cy="56" rx="9" ry="5.5"/><g class="foot__ball"><circle cx="208" cy="52" r="20"/><path d="M190 46 Q208 56 226 46 M189 56 Q208 70 227 56 M200 34 Q212 52 204 71"/></g><g class="foot__hook"><path class="foot__hook-grip" d="M78 10 L64 34"/><path class="foot__hook-shaft" d="M64 34 L52 54 Q49 60 46 57 Q44 54 48 52"/></g></svg>
+    </div>
     <ul class="foot__links">
       <li><a href="privacy.html">Privacy</a></li>
       <li><a href="terms.html">Terms</a></li>
