@@ -2,8 +2,8 @@
  * hero: Banner · nav: edge-aligned · footer: statement · imagery: none · signature: plain legal text in the shop's own type · sticker: sheet · copy: verbatim
  * axes: light/display-heavy/chromatic-magenta · posture: full-palette · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P3 H4 E4 S3 R5 V3 · weakest: S, policy pages read alike everywhere; each one states only what this shop really does */
-@import url("./tokens.css");
-@import url("./base.css");
+@import url("./tokens.css?v=2");
+@import url("./base.css?v=2");
 
 .doc { padding-block: var(--space-3xl) var(--section-gap-s); }
 .doc h1 { font-size: var(--text-display-s); }

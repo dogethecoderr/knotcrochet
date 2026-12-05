@@ -5,8 +5,8 @@
 /* Hallmark · waive 83 · every photograph is the maker's own product, one per item · the turtle, handbag and scrunchie pictures are the shop's whole catalogue */
 /* Hallmark · answered F15 · the shop cards, the gallery and the event block each need their own gap */
 /* Hallmark · waive 68 · the product photo frames stay empty for now · the old product photos were removed on request and replacements are on the way */
-@import url("./tokens.css");
-@import url("./base.css");
+@import url("./tokens.css?v=2");
+@import url("./base.css?v=2");
 
 :root { --nav-h: 108px;
   /* a soft background for each creation's photo box, picked from its yarn */

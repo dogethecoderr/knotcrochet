@@ -1,4 +1,4 @@
-import { PRODUCTS, MAX_EACH, money, clean, count, total } from './cart.js';
+import { PRODUCTS, MAX_EACH, money, clean, count, total } from './cart.js?v=2';
 
 // Cart. It lives in this browser only; nothing is sent anywhere and nothing is charged.
 const CART_KEY = 'kc-cart';
@@ -165,7 +165,7 @@ if (yarn && hook) {
 
   // Swap the flat drawing for the 3D yarn as soon as three.js is in; it picks up wherever the drawing has got to.
   if (webgl()) {
-    import('./yarn3d.js').then(({ heroYarn }) => {
+    import('./yarn3d.js?v=2').then(({ heroYarn }) => {
       const words = yarn.parentElement;
       hero3d = heroYarn(words, stitches);
       build();
@@ -253,7 +253,7 @@ if (footYarn) {
     new IntersectionObserver(([entry], io) => {
       if (!entry.isIntersecting) return;
       io.disconnect();
-      import('./yarn3d.js').then(({ footChain }) => {
+      import('./yarn3d.js?v=2').then(({ footChain }) => {
         const box = document.createElement('div');
         box.className = 'foot__yarn foot__yarn--3d';
         box.setAttribute('aria-hidden', 'true');
