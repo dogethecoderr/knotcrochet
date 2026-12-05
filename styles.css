@@ -4,6 +4,7 @@
 /* Hallmark · pre-emit critique: P3 H4 E4 S4 R4 V3 · weakest: P, a three-item shop argues little; her own words and real prices carry it, nothing invented */
 /* Hallmark · waive 83 · every photograph is the maker's own product, one per item · the turtle, handbag and scrunchie pictures are the shop's whole catalogue */
 /* Hallmark · answered F15 · the shop cards, the gallery and the event block each need their own gap */
+/* Hallmark · waive 68 · the product photo frames stay empty for now · the old product photos were removed on request and replacements are on the way */
 @import url("./tokens.css");
 @import url("./base.css");
 
@@ -42,8 +43,8 @@ h1 { font-size: clamp(2.75rem, 5.2vw, 5.25rem); }
 .hero { display: grid; align-items: center; min-height: calc(100dvh - var(--nav-h)); padding-block: var(--space-2xl); }
 .hero__grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: var(--space-3xl); align-items: start; }
 /* sized so the framed headline block is as tall as the square photo beside it, tops level */
-.hero h1 { max-width: 6.5em; font-size: clamp(2.75rem, 10vw - 4rem, 5rem); }
-.hero .lead { margin-top: var(--space-lg); font-size: clamp(1.25rem, 0.5vw + 1.1rem, 1.625rem); }
+.hero h1 { max-width: 6.5em; font-size: clamp(3rem, 10vw - 3.5rem, 5.75rem); }
+.hero .lead { margin-top: var(--space-lg); font-size: clamp(1.25rem, 0.6vw + 1.15rem, 1.875rem); }
 /* a crochet hook draws a looped, wavy line of chain stitches out of a yarn ball, once around the headline (site.js) */
 .hero__words { position: relative; display: inline-block; margin: -0.625rem 0 0 calc(-1 * var(--space-xl)); padding: var(--space-2xl); }
 .yarn { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
@@ -61,6 +62,7 @@ h1 { font-size: clamp(2.75rem, 5.2vw, 5.25rem); }
 .lead__stitch { padding-bottom: var(--space-2xs); background-image: linear-gradient(var(--color-accent), var(--color-accent)), radial-gradient(50% 50% at 50% 50%, var(--color-accent) 96%, transparent); background-position: left bottom; background-repeat: no-repeat; background-size: 0% 2px, 0% 2.75px; transition: background-size 900ms var(--ease-out); }
 .lead__stitch.is-drawn { background-size: 100% 2px, 100% 2.75px; }
 .hero__actions { display: flex; flex-wrap: wrap; gap: var(--space-lg); margin-top: var(--space-xl); }
+.hero__actions .btn { min-height: 56px; padding: 0 var(--space-xl); font-size: 1.125rem; }
 .hero__visual { position: relative; }
 /* the hero photo fades between the creations; hovering holds it */
 .slides > img { animation: slide 25s var(--ease-in-out) infinite backwards; }
@@ -105,9 +107,7 @@ h1 { font-size: clamp(2.75rem, 5.2vw, 5.25rem); }
 
 /* ---------- about ---------- */
 .about { padding-block: var(--section-gap-s); background: var(--color-paper-2); }
-.about__grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--space-2xl); align-items: center; }
-.about__photo { width: 100%; max-width: 280px; justify-self: center; aspect-ratio: 208 / 218; }
-.about__words { margin-top: var(--space-lg); max-width: 46ch; font-size: var(--text-xl); line-height: 1.4; }
+.about__words { margin-top: var(--space-lg); max-width: 60ch; font-size: var(--text-xl); line-height: 1.4; }
 
 /* ---------- events: the date as a block of colour, the details beside it ---------- */
 .events { padding-block: var(--section-gap-l) var(--section-gap); }
@@ -189,11 +189,10 @@ h1 { font-size: clamp(2.75rem, 5.2vw, 5.25rem); }
 /* ---------- small screens: everything stacks in reading order ---------- */
 @media (max-width: 60rem) {
   .hero { min-height: 0; }
-  .hero__grid, .about__grid, .event { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
+  .hero__grid, .event { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
   .hero__visual { max-width: 30rem; }
   .hero__words { margin: 0; padding: var(--space-xl); }
   .hero h1 { max-width: 20ch; font-size: var(--text-display); }
-  .about__photo { justify-self: start; }
   .gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-inline: 0; }
   .cartpage__grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
   .summary { position: static; }

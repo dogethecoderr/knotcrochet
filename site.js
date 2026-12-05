@@ -14,11 +14,13 @@ function showCart() {
   lines.replaceChildren(...Object.entries(cart).map(([id, qty]) => {
     const product = PRODUCTS[id];
     const li = template.content.firstElementChild.cloneNode(true);
-    const img = new Image(48, 48);
-    img.className = 'line__img';
-    img.alt = '';
-    img.src = product.img;
-    li.prepend(img);
+    if (product.img) {
+      const img = new Image(48, 48);
+      img.className = 'line__img';
+      img.alt = '';
+      img.src = product.img;
+      li.prepend(img);
+    }
     li.querySelector('[data-name]').textContent = product.name;
     li.querySelector('[data-each]').textContent = money(product.cents) + ' each';
     li.querySelector('[data-qty]').textContent = qty;

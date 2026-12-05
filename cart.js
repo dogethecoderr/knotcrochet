@@ -2,11 +2,11 @@
 // Prices are whole cents so totals never pick up floating-point error.
 // Keep these in step with the names and prices written in shop.html.
 export const PRODUCTS = {
-  handbag: { name: 'Checkered handbag', cents: 1500, img: 'images/checkered-handbag.jpg' },
-  turtle: { name: 'Turtle', cents: 800, img: 'images/turtle.jpg' },
-  scrunchie: { name: 'Scrunchie', cents: 500, img: 'images/scrunchie.jpg' },
-  cat: { name: 'Mini Loaf Cat', cents: 800, img: 'images/mini-loaf-cat.jpg' },
-  strawberry: { name: 'Red Strawberry Keychain', cents: 500, img: 'images/red-strawberry-keychain.jpg' },
+  handbag: { name: 'Checkered handbag', cents: 1500 },
+  turtle: { name: 'Turtle', cents: 800 },
+  scrunchie: { name: 'Scrunchie', cents: 500 },
+  cat: { name: 'Mini Loaf Cat', cents: 800 },
+  strawberry: { name: 'Red Strawberry Keychain', cents: 500 },
 };
 
 export const MAX_EACH = 10;
